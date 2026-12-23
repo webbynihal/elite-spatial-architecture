@@ -37,6 +37,149 @@
   transform: scale(1.03);
 }
 
+body[data-page="index"] .hero-media img {
+  animation: hero-image-pan 12s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes hero-image-pan {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.18) translate3d(-1.2%, -0.6%, 0);
+  }
+}
+
+@media (hover: hover) {
+  .feature-band .studio-card:hover,
+  body[data-page="studio"] .studio-cards .studio-card:hover {
+    animation: studio-card-float 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes studio-card-float {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+body[data-page="services"] .service-media img {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body[data-page="services"] .service-item:hover .service-media img {
+    transform: scale(1.07);
+  }
+}
+
+body[data-page="studio"] .studio-philosophy-visual img {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body[data-page="studio"] .studio-philosophy-visual:hover img {
+    transform: scale(1.07);
+  }
+}
+
+body[data-page="index"] .story-grid.is-visible .stat-grid .stat-block {
+  animation: stat-reveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-page="index"] .story-grid.is-visible .stat-grid .stat-block:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+body[data-page="index"] .story-grid.is-visible .stat-grid .stat-block:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+body[data-page="index"] .story-grid.is-visible .stat-grid .stat-block:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+@keyframes stat-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-block strong .stat-accessible-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stat-block strong .stat-odometer {
+  display: inline-flex;
+  height: 1em;
+  margin: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+
+.stat-block strong .stat-odometer-digit {
+  display: inline-block;
+  height: 1em;
+  margin: 0;
+  overflow: hidden;
+}
+
+.stat-block strong .stat-odometer-track {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(var(--digit-start));
+}
+
+.stat-block strong .stat-odometer span {
+  display: block;
+  height: 1em;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+  text-transform: none;
+}
+
+.stat-block.is-counting .stat-odometer-track {
+  animation: stat-digit-fall 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--digit-delay) both;
+}
+
+@keyframes stat-digit-fall {
+  from {
+    transform: translateY(var(--digit-start));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -59,5 +202,20 @@
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+
+  body[data-page="index"] .hero-media img {
+    animation: none !important;
+  }
+
+  body[data-page="index"] .story-grid .stat-block {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .stat-block .stat-odometer-track {
+    animation: none !important;
+    transform: none !important;
   }
 }

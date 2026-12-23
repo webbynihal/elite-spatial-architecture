@@ -154,8 +154,10 @@ const renderProjectDetail = () => {
     </div>
   `).join('');
 
-  const galleryMarkup = project.images.map((image) => `
-    <img class="article-break reveal-up" src="${image}" alt="${project.title} architectural detail" loading="lazy" />
+  const galleryMarkup = project.images.map((image, index) => `
+    <button type="button" class="project-gallery-trigger reveal-up" aria-label="Expand image ${index + 1} of ${project.title}">
+      <img class="article-break" src="${image}" alt="${project.title} architectural detail" loading="lazy" />
+    </button>
   `).join('');
 
   document.title = `${project.title} | ARCHEON STUDIO`;
@@ -256,7 +258,35 @@ const renderProjectDetail = () => {
         </div>
       </div>
     </section>
+
+    <dialog class="project-lightbox" aria-label="Expanded project image">
+      <button type="button" class="project-lightbox-close" aria-label="Close image viewer">Close</button>
+      <img alt="" />
+    </dialog>
   `;
+
+  const lightbox = root.querySelector('.project-lightbox');
+  const lightboxImage = lightbox.querySelector('img');
+  const closeButton = lightbox.querySelector('.project-lightbox-close');
+  let activeTrigger;
+
+  root.querySelectorAll('.project-gallery-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const image = trigger.querySelector('img');
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      activeTrigger = trigger;
+      lightbox.showModal();
+    });
+  });
+
+  closeButton.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    if (activeTrigger) activeTrigger.focus();
+  });
 };
 
 document.addEventListener('DOMContentLoaded', () => {
